@@ -112,36 +112,20 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
-static struct schedevent snapbuf[NSCHEDLOG];
-static struct sleeplock snaplock;
-static int snapinit = 0;
-
 uint64
 sys_sched_log_get(void)
 {
   uint64 uaddr;
-  int max, n;
+  int max;
 
   argaddr(0, &uaddr);
   argint(1, &max);
 
+  // validation: null pointer, max <= 0, max > NSCHEDLOG
   if(uaddr == 0 || max <= 0 || max > NSCHEDLOG)
     return -1;
 
-  if(!snapinit){
-    initsleeplock(&snaplock, "snapbuf");
-    snapinit = 1;
-  }
-
-  acquiresleep(&snaplock);
-  n = schedlog_snapshot(snapbuf, max);
-  if(copyout(myproc()->pagetable, uaddr, (char*)snapbuf,
-             n * sizeof(struct schedevent)) < 0){
-    releasesleep(&snaplock);
-    return -1;
-  }
-  releasesleep(&snaplock);
-  return n;
+  return schedlog_read(uaddr, max);
 }
 
 uint64
