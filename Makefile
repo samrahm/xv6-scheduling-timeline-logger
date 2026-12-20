@@ -153,6 +153,8 @@ UPROGS=\
 	$U/_dorphan\
 	$U/_sync\
 	$U/_schedlog\
+	$U/_schedtest1\
+
 
 
 fs.img: mkfs/mkfs README $(UPROGS)
