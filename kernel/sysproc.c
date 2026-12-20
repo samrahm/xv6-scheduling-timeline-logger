@@ -6,6 +6,8 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "vm.h"
+#include "sleeplock.h"
+#include "schedlog.h"
 
 uint64
 sys_exit(void)
@@ -109,4 +111,42 @@ sys_uptime(void)
   xticks = ticks;
   release(&tickslock);
   return xticks;
+}
+static struct schedevent snapbuf[NSCHEDLOG];
+static struct sleeplock snaplock;
+static int snapinit = 0;
+
+uint64
+sys_sched_log_get(void)
+{
+  uint64 uaddr;
+  int max, n;
+
+  argaddr(0, &uaddr);
+  argint(1, &max);
+
+  if(uaddr == 0 || max <= 0 || max > NSCHEDLOG)
+    return -1;
+
+  if(!snapinit){
+    initsleeplock(&snaplock, "snapbuf");
+    snapinit = 1;
+  }
+
+  acquiresleep(&snaplock);
+  n = schedlog_snapshot(snapbuf, max);
+  if(copyout(myproc()->pagetable, uaddr, (char*)snapbuf,
+             n * sizeof(struct schedevent)) < 0){
+    releasesleep(&snaplock);
+    return -1;
+  }
+  releasesleep(&snaplock);
+  return n;
+}
+
+uint64
+sys_sched_log_clear(void)
+{
+  schedlog_clear();
+  return 0;
 }
