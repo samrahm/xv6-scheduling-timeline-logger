@@ -1,0 +1,2 @@
+# Keep shell scripts with Unix (LF) line endings so they run in Ubuntu/WSL.
+*.sh text eol=lf
