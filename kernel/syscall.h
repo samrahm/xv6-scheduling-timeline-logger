@@ -23,3 +23,6 @@
 #define SYS_sync   22
 #define SYS_sched_log_get   23
 #define SYS_sched_log_clear 24
+
+#define SYS_sched_log_enable  25
+#define SYS_sched_log_dropped 26

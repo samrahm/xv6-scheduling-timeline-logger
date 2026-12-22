@@ -134,3 +134,18 @@ sys_sched_log_clear(void)
   schedlog_clear();
   return 0;
 }
+
+uint64
+sys_sched_log_enable(void)
+{
+  int on;
+  argint(0, &on);
+  schedlog_enable(on);
+  return 0;
+}
+
+uint64
+sys_sched_log_dropped(void)
+{
+  return schedlog_dropped();
+}

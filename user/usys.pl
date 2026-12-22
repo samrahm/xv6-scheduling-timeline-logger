@@ -45,3 +45,5 @@ entry("uptime");
 entry("sync");
 entry("sched_log_get");
 entry("sched_log_clear");
+entry("sched_log_enable");
+entry("sched_log_dropped");

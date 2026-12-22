@@ -155,6 +155,7 @@ UPROGS=\
 	$U/_sync\
 	$U/_schedlog\
 	$U/_schedtest1\
+	$U/_schedtest2\
 	$U/_schedbench\
 
 
