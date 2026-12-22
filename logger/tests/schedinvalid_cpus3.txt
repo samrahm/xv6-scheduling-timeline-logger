@@ -1,0 +1,24 @@
+qemu-system-riscv64 -machine virt -bios none -kernel kernel/kernel -m 128M -smp 3 -nographic -global virtio-mmio.force-legacy=false -drive file=fs.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 2 starting
+init: starting sh
+$ schedinvalid
+== valid calls ==
+max=1 returns 1 entry: expected 1, got 1 -> PASS
+max=128 returns 1..128 entries: expected 1, got 1 -> PASS
+== invalid input ==
+null pointer: expected -1, got -1 -> PASS
+unmapped address 0x80000000: expected -1, got -1 -> PASS
+address beyond user space: expected -1, got -1 -> PASS
+max = 0: expected -1, got -1 -> PASS
+max negative (-1): expected -1, got -1 -> PASS
+max too large (129): expected -1, got -1 -> PASS
+max huge (1000000): expected -1, got -1 -> PASS
+== clear ==
+sched_log_clear returns 0: expected 0, got 0 -> PASS
+get after clear is not an error: expected 1, got 1 -> PASS
+RESULT: ALL INVALID-INPUT TESTS PASSED
+$ qemu-system-riscv64: terminating on signal 15 from pid 134389 (timeout)

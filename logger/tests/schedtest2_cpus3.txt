@@ -1,0 +1,24 @@
+qemu-system-riscv64 -machine virt -bios none -kernel kernel/kernel -m 128M -smp 3 -nographic -global virtio-mmio.force-legacy=false -drive file=fs.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 2 starting
+init: starting sh
+$ schedtest2
+schedtest2: NSCHEDLOG = 128
+early snapshot not empty (count > 0): expected 1, actual 1: PASS
+full log returns exactly NSCHEDLOG entries: expected 128, actual 128: PASS
+overflow happened (dropped > 0): expected 1, actual 1: PASS
+retained entries are contiguous in seq (gaps): expected 0, actual 0: PASS
+oldest event was overwritten (first seq moved forward): expected 1, actual 1: PASS
+get(max=10) returns 10 entries: expected 10, actual 10: PASS
+get(max=10) entries are contiguous (gaps): expected 0, actual 0: PASS
+get(max=10) returns the oldest retained, not the newest: expected 1, actual 1: PASS
+after clear: dropped reset to 0: expected 0, actual 0: PASS
+after clear: log nearly empty (count < 20): expected 1, actual 1: PASS
+after clear: seq continues (not reset): expected 1, actual 1: PASS
+logging disabled: no events recorded: expected 0, actual 0: PASS
+logging re-enabled: events recorded again: expected 1, actual 1: PASS
+schedtest2: ALL PASSED
+$ qemu-system-riscv64: terminating on signal 15 from pid 134359 (timeout)

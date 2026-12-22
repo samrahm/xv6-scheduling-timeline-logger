@@ -25,7 +25,7 @@ if ! make kernel/kernel fs.img > /tmp/xv6_build.log 2>&1; then
 fi
 
 for cpus in 1 3; do
-  for t in schedtest1 schedtest2 schedtest3; do
+  for t in schedtest1 schedtest2 schedinvalid; do
     out="logger/tests/${t}_cpus${cpus}.txt"
     echo "=== $t with CPUS=$cpus ==="
     (sleep $BOOT_WAIT; echo "$t"; sleep $RUN_WAIT) \
