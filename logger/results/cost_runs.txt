@@ -1,0 +1,6 @@
+CPUS=1 run 1: schedlog cost: calls=515 units=47593 avg_x100=9241 (1 unit = 100 ns)
+CPUS=1 run 2: schedlog cost: calls=148 units=12645 avg_x100=8543 (1 unit = 100 ns)
+CPUS=3 run 1: schedlog cost: calls=328 units=32288 avg_x100=9843 (1 unit = 100 ns)
+CPUS=1 run 3: schedlog cost: calls=160 units=13599 avg_x100=8499 (1 unit = 100 ns)
+CPUS=3 run 2: schedlog cost: calls=299 units=36037 avg_x100=12052 (1 unit = 100 ns)
+CPUS=3 run 3: schedlog cost: calls=317 units=41936 avg_x100=13229 (1 unit = 100 ns)

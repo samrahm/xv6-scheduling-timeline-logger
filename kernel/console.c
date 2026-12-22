@@ -152,6 +152,9 @@ consoleintr(int c)
   case C('P'): // Print process list.
     procdump();
     break;
+  case C('L'): // Dump scheduling log (debug).
+    schedlog_dump();
+    break;
   case C('U'): // Kill line.
     while (cons.e != cons.w &&
            cons.buf[(cons.e - 1) % INPUT_BUF_SIZE] != '\n') {

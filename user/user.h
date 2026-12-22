@@ -24,6 +24,11 @@ int getpid(void);
 char *sys_sbrk(int, int);
 int pause(int);
 int uptime(void);
+struct schedevent;
+int sched_log_get(struct schedevent*, int);
+int sched_log_clear(void);
+int sched_log_enable(int);
+int sched_log_dropped(void);
 int sync(void);
 
 // ulib.c

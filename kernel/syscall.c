@@ -103,7 +103,10 @@ extern uint64 sys_link(void);
 extern uint64 sys_mkdir(void);
 extern uint64 sys_close(void);
 extern uint64 sys_sync(void);
-
+extern uint64 sys_sched_log_get(void);
+extern uint64 sys_sched_log_clear(void);
+extern uint64 sys_sched_log_enable(void);
+extern uint64 sys_sched_log_dropped(void);
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
 static uint64 (*syscalls[])(void) = {
@@ -129,6 +132,10 @@ static uint64 (*syscalls[])(void) = {
   [SYS_link]    = sys_link,
   [SYS_mkdir]   = sys_mkdir,
   [SYS_close]   = sys_close,
+  [SYS_sched_log_get]   = sys_sched_log_get,
+  [SYS_sched_log_clear] = sys_sched_log_clear,
+  [SYS_sched_log_enable]  = sys_sched_log_enable,
+  [SYS_sched_log_dropped] = sys_sched_log_dropped,
   [SYS_sync]    = sys_sync,
   // clang-format on
 };

@@ -1,0 +1,7 @@
+# schedbench 2 50, one boot per run; units of 100 ns; second kernel build with lock-wait split
+CPUS=1 run 1: calls=149 units=14934 avg_x100=10022 | wait units=4944 wait_avg_x100=3318 work_avg_x100=6704
+CPUS=1 run 2: calls=149 units=17881 avg_x100=12000 | wait units=7035 wait_avg_x100=4721 work_avg_x100=7279
+CPUS=1 run 3: calls=159 units=15794 avg_x100=9933  | wait units=6918 wait_avg_x100=4350 work_avg_x100=5582
+CPUS=3 run 1: calls=347 units=43207 avg_x100=12451 | wait units=12888 wait_avg_x100=3714 work_avg_x100=8737
+CPUS=3 run 2: calls=328 units=31526 avg_x100=9611  | wait units=8631 wait_avg_x100=2631 work_avg_x100=6980
+CPUS=3 run 3: calls=340 units=56148 avg_x100=16514 | wait units=19123 wait_avg_x100=5624 work_avg_x100=10889

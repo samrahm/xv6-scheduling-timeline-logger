@@ -6,6 +6,8 @@
 #include "spinlock.h"
 #include "proc.h"
 #include "vm.h"
+#include "sleeplock.h"
+#include "schedlog.h"
 
 uint64
 sys_exit(void)
@@ -109,4 +111,41 @@ sys_uptime(void)
   xticks = ticks;
   release(&tickslock);
   return xticks;
+}
+uint64
+sys_sched_log_get(void)
+{
+  uint64 uaddr;
+  int max;
+
+  argaddr(0, &uaddr);
+  argint(1, &max);
+
+  // validation: null pointer, max <= 0, max > NSCHEDLOG
+  if(uaddr == 0 || max <= 0 || max > NSCHEDLOG)
+    return -1;
+
+  return schedlog_read(uaddr, max);
+}
+
+uint64
+sys_sched_log_clear(void)
+{
+  schedlog_clear();
+  return 0;
+}
+
+uint64
+sys_sched_log_enable(void)
+{
+  int on;
+  argint(0, &on);
+  schedlog_enable(on);
+  return 0;
+}
+
+uint64
+sys_sched_log_dropped(void)
+{
+  return schedlog_dropped();
 }

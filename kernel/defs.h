@@ -121,6 +121,15 @@ void            releasesleep(struct sleeplock*);
 int             holdingsleep(struct sleeplock*);
 void            initsleeplock(struct sleeplock*, char*);
 
+// schedlog.c
+void            schedlog_init(void);
+void            schedlog_record(struct proc*);
+int             schedlog_read(uint64, int);
+void            schedlog_clear(void);
+void            schedlog_enable(int);
+uint            schedlog_dropped(void);
+void            schedlog_dump(void);
+
 // string.c
 int             memcmp(const void*, const void*, uint);
 void*           memmove(void*, const void*, uint);

@@ -5,6 +5,7 @@ OBJS = \
   $K/entry.o \
   $K/start.o \
   $K/console.o \
+  $K/schedlog.o \
   $K/printk.o \
   $K/uart.o \
   $K/kalloc.o \
@@ -150,7 +151,15 @@ UPROGS=\
 	$U/_logstress\
 	$U/_forphan\
 	$U/_dorphan\
+	$U/_schedinvalid\
 	$U/_sync\
+	$U/_schedlog\
+	$U/_schedtest1\
+	$U/_schedtest2\
+	$U/_schedbench\
+
+
+
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
