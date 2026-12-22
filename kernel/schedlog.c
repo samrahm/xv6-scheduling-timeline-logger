@@ -41,6 +41,7 @@ static struct {
 // units (QEMU virt: 10 MHz, so 1 unit = 100 ns).
 static uint64 cost_units[NCPU];
 static uint64 cost_calls[NCPU];
+static uint64 wait_units[NCPU];   // part of cost_units spent waiting for slog.lock
 
 static struct sleeplock snaplk;
 static struct schedevent snap[NSCHEDLOG];
@@ -64,6 +65,7 @@ schedlog_record(struct proc *p)
 
   uint64 t0 = r_time();
   acquire(&slog.lock);
+  uint64 t1 = r_time();       // lock acquired: t1 - t0 is the lock wait
   struct schedevent *e = &slog.buf[slog.head];
   e->seq    = slog.seq++;
   e->tick   = ticks;          // unlocked read of a uint: fine for logging
@@ -81,6 +83,7 @@ schedlog_record(struct proc *p)
 
   int c = cpuid();
   cost_units[c] += r_time() - t0;
+  wait_units[c] += t1 - t0;
   cost_calls[c]++;
 }
 
@@ -159,14 +162,17 @@ schedlog_dump(void)
     tmp[i] = slog.buf[(slog.head - n + i + NSCHEDLOG) % NSCHEDLOG];
   release(&slog.lock);
 
-  uint64 cu = 0, cc = 0;
+  uint64 cu = 0, cc = 0, wu = 0;
   for(int i = 0; i < NCPU; i++){
     cu += cost_units[i];
     cc += cost_calls[i];
+    wu += wait_units[i];
   }
   printk("schedlog: count=%d dropped=%d (newest %d)\n", total, dropped, n);
   printk("schedlog cost: calls=%ld units=%ld avg_x100=%ld (1 unit = 100 ns)\n",
          cc, cu, cc ? cu * 100 / cc : 0);
+  printk("schedlog wait: units=%ld wait_avg_x100=%ld work_avg_x100=%ld\n",
+         wu, cc ? wu * 100 / cc : 0, cc ? (cu - wu) * 100 / cc : 0);
   for(int i = 0; i < n; i++)
     printk("  seq=%d tick=%d cyc=%ld cpu=%d pid=%d %s\n",
            tmp[i].seq, tmp[i].tick, tmp[i].cycles, tmp[i].cpu,
