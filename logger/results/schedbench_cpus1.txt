@@ -1,0 +1,29 @@
+qemu-system-riscv64 -machine virt -bios none -kernel kernel/kernel -m 128M -smp 1 -nographic -global virtio-mmio.force-legacy=false -drive file=fs.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0
+
+xv6 kernel is booting
+
+init: starting sh
+$ schedech    debgb    bench 6  100    2 100
+schedbench: trial took 14 ticks; loop length per child = 2142857142
+schedbench: 6 runs each, target about 100 ticks per run
+CSV,mode,run,ticks,dispatches
+CSV,on,1,111,117
+CSV,off,1,138,0
+CSV,off,2,138,0
+CSV,on,2,139,144
+CSV,on,3,127,133
+CSV,off,3,124,0
+CSV,off,4,125,0
+CSV,on,4,118,123
+CSV,on,5,120,126
+CSV,off,5,117,0
+CSV,off,6,117,0
+CSV,on,6,118,124
+
+logging ON : mean 122.16 ticks, min 111, max 139
+logging OFF: mean 126.50 ticks, min 117, max 138
+dispatches per run (logging on): mean 127, min 117, max 144
+difference ON - OFF: -4.34 ticks
+RESULT: difference is within timing noise; cost per dispatch cannot be measured this way.
+$ QEMU: Terminated
+

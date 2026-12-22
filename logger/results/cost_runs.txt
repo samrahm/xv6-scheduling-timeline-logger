@@ -1,0 +1,18 @@
+$ schedlog: count=128 dropped=387 (newest 16)
+schedlog cost: calls=515 units=47593 avg_x100=9241 (1 unit = 100 ns)
+  seq=499 tick=983 cyc=987611634 cpu=0 pid=17 schedbench
+  seq=500 tick=984 cyc=988615455 cpu=0 pid=18 schedbench
+  seq=501 tick=985 cyc=989618766 cpu=0 pid=16 schedbench
+  seq=502 tick=986 cyc=990621878 cpu=0 pid=17 schedbench
+  seq=503 tick=987 cyc=991625471 cpu=0 pid=18 schedbench
+  seq=504 tick=988 cyc=992628943 cpu=0 pid=16 schedbench
+  seq=505 tick=989 cyc=993631998 cpu=0 pid=17 schedbench
+  seq=506 tick=989 cyc=994021746 cpu=0 pid=18 schedbench
+  seq=507 tick=990 cyc=994636603 cpu=0 pid=3 schedbench
+  seq=508 tick=990 cyc=994639704 cpu=0 pid=16 schedbench
+  seq=509 tick=991 cyc=995641206 cpu=0 pid=18 schedbench
+  seq=510 tick=991 cyc=995686570 cpu=0 pid=3 schedbench
+  seq=511 tick=991 cyc=995691025 cpu=0 pid=16 schedbench
+  seq=512 tick=992 cyc=996646210 cpu=0 pid=16 schedbench
+  seq=513 tick=992 cyc=996889312 cpu=0 pid=3 schedbench
+  seq=514 tick=992 cyc=997453267 cpu=0 pid=2 sh

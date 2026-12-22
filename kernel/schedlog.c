@@ -35,6 +35,13 @@ static struct {
   int enabled;    // logging on/off (off is used for the overhead experiment)
 } slog;
 
+// Overhead instrumentation: time spent inside schedlog_record(), per CPU
+// (indexed by cpuid(); each CPU only touches its own slot, and it runs with
+// interrupts off in scheduler(), so no lock is needed). Units are r_time()
+// units (QEMU virt: 10 MHz, so 1 unit = 100 ns).
+static uint64 cost_units[NCPU];
+static uint64 cost_calls[NCPU];
+
 static struct sleeplock snaplk;
 static struct schedevent snap[NSCHEDLOG];
 
@@ -55,6 +62,7 @@ schedlog_record(struct proc *p)
   if(!slog.enabled)
     return;
 
+  uint64 t0 = r_time();
   acquire(&slog.lock);
   struct schedevent *e = &slog.buf[slog.head];
   e->seq    = slog.seq++;
@@ -70,6 +78,10 @@ schedlog_record(struct proc *p)
   else
     slog.dropped++;           // we just overwrote the oldest entry
   release(&slog.lock);
+
+  int c = cpuid();
+  cost_units[c] += r_time() - t0;
+  cost_calls[c]++;
 }
 
 // Copy up to max events, oldest first, to user address dst.
@@ -147,7 +159,14 @@ schedlog_dump(void)
     tmp[i] = slog.buf[(slog.head - n + i + NSCHEDLOG) % NSCHEDLOG];
   release(&slog.lock);
 
+  uint64 cu = 0, cc = 0;
+  for(int i = 0; i < NCPU; i++){
+    cu += cost_units[i];
+    cc += cost_calls[i];
+  }
   printk("schedlog: count=%d dropped=%d (newest %d)\n", total, dropped, n);
+  printk("schedlog cost: calls=%ld units=%ld avg_x100=%ld (1 unit = 100 ns)\n",
+         cc, cu, cc ? cu * 100 / cc : 0);
   for(int i = 0; i < n; i++)
     printk("  seq=%d tick=%d cyc=%ld cpu=%d pid=%d %s\n",
            tmp[i].seq, tmp[i].tick, tmp[i].cycles, tmp[i].cpu,

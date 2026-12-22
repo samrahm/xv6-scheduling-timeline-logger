@@ -1,0 +1,31 @@
+qemu-system-riscv64 -machine virt -bios none -kernel kernel/kernel -m 128M -smp 3 -nographic -global virtio-mmio.force-legacy=false -drive file=fs.img,if=none,format=raw,id=x0 -device virtio-blk-device,drive=x0,bus=virtio-mmio-bus.0
+
+xv6 kernel is booting
+
+hart 1 starting
+hart 2 starting
+init: starting sh
+$ schedbench 6 100
+schedbench: trial took 6 ticks; loop length per child = 5000000000
+schedbench: 6 runs each, target about 100 ticks per run
+CSV,mode,run,ticks,dispatches
+CSV,on,1,102,307
+CSV,off,1,110,0
+CSV,off,2,108,0
+CSV,on,2,115,349
+CSV,on,3,117,350
+CSV,off,3,116,0
+CSV,off,4,118,0
+CSV,on,4,124,373
+CSV,on,5,115,348
+CSV,off,5,114,0
+CSV,off,6,115,0
+CSV,on,6,116,350
+
+logging ON : mean 114.83 ticks, min 102, max 124
+logging OFF: mean 113.50 ticks, min 108, max 118
+dispatches per run (logging on): mean 346, min 307, max 373
+difference ON - OFF: 1.33 ticks
+RESULT: difference is within timing noise; cost per dispatch cannot be measured this way.
+$ QEMU: Terminated
+
