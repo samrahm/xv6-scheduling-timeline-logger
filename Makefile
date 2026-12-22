@@ -153,6 +153,12 @@ UPROGS=\
 	$U/_dorphan\
 	$U/_schedinvalid\
 	$U/_sync\
+	$U/_schedlog\
+	$U/_schedtest1\
+	$U/_schedbench\
+
+
+
 
 fs.img: mkfs/mkfs README $(UPROGS)
 	mkfs/mkfs fs.img README $(UPROGS)
