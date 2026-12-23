@@ -10,7 +10,7 @@ check(char *name, int got, int want)
 {
   printf("%s: expected %d, got %d -> %s\n", name, want, got,
          got == want ? "PASS" : "FAIL");
-  if(got != want)
+  if (got != want)
     fails++;
 }
 
@@ -19,7 +19,7 @@ main(void)
 {
   // make sure the log is not empty
   int pid = fork();
-  if(pid == 0)
+  if (pid == 0)
     exit(0);
   wait(0);
 
@@ -31,9 +31,9 @@ main(void)
   printf("== invalid input ==\n");
   check("null pointer", sched_log_get(0, 10), -1);
   check("unmapped address 0x80000000",
-        sched_log_get((struct schedevent*)0x80000000, 10), -1);
+        sched_log_get((struct schedevent *)0x80000000, 10), -1);
   check("address beyond user space",
-        sched_log_get((struct schedevent*)0x4000000000L, 10), -1);
+        sched_log_get((struct schedevent *)0x4000000000L, 10), -1);
   check("max = 0", sched_log_get(buf, 0), -1);
   check("max negative (-1)", sched_log_get(buf, -1), -1);
   check("max too large (129)", sched_log_get(buf, NSCHEDLOG + 1), -1);
@@ -44,7 +44,7 @@ main(void)
   n = sched_log_get(buf, NSCHEDLOG);
   check("get after clear is not an error", n >= 0, 1);
 
-  if(fails)
+  if (fails)
     printf("RESULT: %d TEST(S) FAILED\n", fails);
   else
     printf("RESULT: ALL INVALID-INPUT TESTS PASSED\n");

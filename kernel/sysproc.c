@@ -122,7 +122,7 @@ sys_sched_log_get(void)
   argint(1, &max);
 
   // validation: null pointer, max <= 0, max > NSCHEDLOG
-  if(uaddr == 0 || max <= 0 || max > NSCHEDLOG)
+  if (uaddr == 0 || max <= 0 || max > NSCHEDLOG)
     return -1;
 
   return schedlog_read(uaddr, max);

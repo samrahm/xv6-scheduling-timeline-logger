@@ -450,7 +450,7 @@ scheduler(void)
         // before jumping back to us.
         p->state = RUNNING;
         c->proc = p;
-        schedlog_record(p);   // schedlog: log this dispatch
+        schedlog_record(p); // schedlog: log this dispatch
         swtch(&c->context, &p->context);
 
         // Don't re-enable interrupts on release.
