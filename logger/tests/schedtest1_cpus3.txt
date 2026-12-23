@@ -2,20 +2,20 @@ qemu-system-riscv64 -machine virt -bios none -kernel kernel/kernel -m 128M -smp 
 
 xv6 kernel is booting
 
-hart 2 starting
 hart 1 starting
+hart 2 starting
 init: starting sh
 $ schedtest1
-schedtest1: log has 18 events
+schedtest1: log has 9 events
 no overflow (dropped == 0): expected 0, actual 0: PASS
 log is not empty (count > 0): expected 1, actual 1: PASS
 seq strictly increasing (violations): expected 0, actual 0: PASS
 tick never decreases (violations): expected 0, actual 0: PASS
-  child pid 4: 5 dispatches
-  child pid 5: 5 dispatches
-  child pid 6: 5 dispatches
+  child pid 4: 3 dispatches
+  child pid 5: 2 dispatches
+  child pid 6: 2 dispatches
 all 3 child pids appear in log: expected 3, actual 3: PASS
-  children dispatches=15, runs=15, CPUs used by children=3
+  children dispatches=7, runs=7, CPUs used by children=3
 round-robin check: skipped (children ran on 3 CPUs; use make CPUS=1 qemu)
 schedtest1: ALL PASSED
-$ qemu-system-riscv64: terminating on signal 15 from pid 134319 (timeout)
+$ qemu-system-riscv64: terminating on signal 15 from pid 156972 (timeout)

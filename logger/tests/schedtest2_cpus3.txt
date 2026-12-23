@@ -21,4 +21,4 @@ after clear: seq continues (not reset): expected 1, actual 1: PASS
 logging disabled: no events recorded: expected 0, actual 0: PASS
 logging re-enabled: events recorded again: expected 1, actual 1: PASS
 schedtest2: ALL PASSED
-$ qemu-system-riscv64: terminating on signal 15 from pid 134359 (timeout)
+$ qemu-system-riscv64: terminating on signal 15 from pid 157010 (timeout)

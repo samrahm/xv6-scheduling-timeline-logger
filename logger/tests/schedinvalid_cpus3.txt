@@ -21,4 +21,4 @@ max huge (1000000): expected -1, got -1 -> PASS
 sched_log_clear returns 0: expected 0, got 0 -> PASS
 get after clear is not an error: expected 1, got 1 -> PASS
 RESULT: ALL INVALID-INPUT TESTS PASSED
-$ qemu-system-riscv64: terminating on signal 15 from pid 134389 (timeout)
+$ qemu-system-riscv64: terminating on signal 15 from pid 157045 (make)
